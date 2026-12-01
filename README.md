@@ -2,11 +2,17 @@
 
 **LABA AI Agents · edycja 2 · Paweł Paruzel**
 
+## Lekcja 9 — agent pracuje, gdy śpisz
+
+[Otwórz warsztaty i pracę domową](lekcja_09.md)
+
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_09](starter_lekcja_09). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+
 ## Lekcja 8 — agent wykonuje misje
 
 [Otwórz warsztaty i pracę domową](lekcja_08.md)
 
-Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_08](starter_lekcja_08). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_08](starter_lekcja_08).
 
 ## Lekcja 7 — logowanie i prywatne dane
 
