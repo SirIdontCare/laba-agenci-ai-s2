@@ -445,6 +445,41 @@ Nie ma briefingu po 7:00? W panelu Vercel przy swoim cronie kliknij **View Logs*
 
 Forma oddania: zrzut ekranu albo link na czacie kursu.
 
+## Bonus dla zaawansowanych — Zapier i n8n: gotowe automatyzacje
+
+To nie jest część zajęć ani pracy domowej. Przeczytaj, jeśli chcesz wiedzieć, co dalej.
+
+Dziś zbudowałeś cron i webhook własnymi rękami. Istnieją narzędzia, w których to samo wyklikasz bez kodu — i mają gotowe połączenia z setkami aplikacji.
+
+| | Zapier | n8n |
+|---|---|---|
+| Co to jest | serwis w chmurze: łączysz aplikacje klockami „gdy stanie się X, zrób Y” | edytor automatyzacji, który możesz uruchomić w ich chmurze albo na własnym serwerze |
+| Mocna strona | tysiące gotowych połączeń (poczta, arkusze, CRM, sklepy) i szablonów; działa w kilka minut | pełna kontrola, kroki z kodem i z AI, automatyzację da się zapisać do pliku i przenieść |
+| Dla kogo | dla osób, które nie programują | dla osób technicznych |
+| Za co płacisz | za każdy wykonany krok | w chmurze za wykonania; na własnym serwerze za serwer i swój czas |
+
+**Jak to się łączy z dzisiejszą lekcją.** Oba narzędzia mają dokładnie te dwa wyzwalacze, które dziś poznałeś: harmonogram (cron) i webhook. Mogą też wysłać zdarzenie na Twój adres `/api/webhook` — wtedy formularz, sklep albo arkusz dzwoni do Twojego agenta, a agent robi to, czego klocki nie umieją: ocenia, pisze i decyduje. Sekret w nagłówku ustawiasz tam tak samo jak w skrypcie testowym.
+
+Dobre pierwsze ćwiczenie po kursie: nowy wiersz w arkuszu → webhook do Twojej aplikacji → reakcja agenta na stronie /briefings.
+
+### Ciemna strona
+
+Gotowe automatyzacje kuszą, bo działają od razu. Zanim podłączysz do nich firmę, poznaj koszty, o których nie piszą na stronie głównej.
+
+| Ryzyko | Co to znaczy w praktyce |
+|---|---|
+| **Rachunek rośnie razem z ruchem** | Płacisz za każdy krok albo wykonanie. Automatyzacja, która zapętli się w nocy, potrafi zużyć miesięczny limit do rana. Krok z modelem AI kosztuje podwójnie: platformę i model. |
+| **Twoje dane idą przez cudzy serwer** | Maile klientów, zamówienia i faktury przechodzą przez firmę trzecią, często poza Unią Europejską. Przy danych osobowych potrzebujesz umowy powierzenia i zgody własnej firmy — to nie jest decyzja jednej osoby. |
+| **Jedno konto otwiera wszystko** | Platforma dostaje od Ciebie dostęp do poczty, dysku, arkuszy i CRM. Kto przejmie to jedno konto, ma wszystkie naraz. Włącz logowanie dwuetapowe i dawaj najwęższe uprawnienia, jakie wystarczą. |
+| **Własny serwer to własna odpowiedzialność** | n8n na własnym serwerze jest tańszy, ale aktualizacje, kopie zapasowe i zabezpieczenie panelu są na Twojej głowie. Niezaktualizowany panel wystawiony do internetu to otwarte drzwi do wszystkich podłączonych systemów. |
+| **Cicha awaria** | Wygasa dostęp albo ktoś zmienia nazwę kolumny w arkuszu — automatyzacja przestaje działać i nikt o tym nie wie przez trzy tygodnie. Bez powiadomień o błędach i bez śladu w bazie (jak dzisiejsze /briefings) nie masz jak tego zauważyć. |
+| **Cudzy szablon z Twoimi dostępami** | Gotowy szablon z internetu uruchamiasz na własnych kontach. Zanim go włączysz, przejdź każdy krok i sprawdź, dokąd wysyła dane. |
+| **Plątanina, której nikt nie rozumie** | Po roku firma ma czterdzieści automatyzacji, a osoba, która je wyklikała, już nie pracuje. Nie ma testów ani historii zmian. Zapisuj, co każda robi i kto za nią odpowiada. |
+| **Uzależnienie od dostawcy** | Automatyzacji z Zapiera nie wyniesiesz do innego narzędzia — budujesz od nowa. Gdy dostawca podniesie ceny albo wyłączy funkcję, masz mało ruchu. |
+| **AI w środku łańcucha** | Krok z modelem czyta treść z zewnątrz: maila, formularza, opinii. Ktoś może wpisać tam polecenie dla modelu. Jeśli następny klocek coś wysyła albo kasuje, skutki są prawdziwe. To temat następnej lekcji. |
+
+**Zasada na start:** te same trzy rzeczy, które dziś zrobiłeś w kodzie, obowiązują w każdym narzędziu — sekret przed uruchomieniem, ślad po każdym wykonaniu i ochrona przed powtórką. A wszystko, co wychodzi do klienta, najpierw czyta człowiek.
+
 ## Gdy coś nie działa
 
 | Co widzisz | Co zrobić |
