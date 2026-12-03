@@ -2,11 +2,17 @@
 
 **LABA AI Agents · edycja 2 · Paweł Paruzel**
 
+## Lekcja 10 — zabezpiecz swojego agenta
+
+[Otwórz warsztaty i pracę domową](lekcja_10.md)
+
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_10](starter_lekcja_10). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+
 ## Lekcja 9 — agent pracuje, gdy śpisz
 
 [Otwórz warsztaty i pracę domową](lekcja_09.md)
 
-Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_09](starter_lekcja_09). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_09](starter_lekcja_09).
 
 ## Lekcja 8 — agent wykonuje misje
 
