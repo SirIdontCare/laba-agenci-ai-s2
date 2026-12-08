@@ -229,6 +229,49 @@ w nagłówku. Wybiorę jedną, a potem dopasuj do niej resztę strony.
 
 **Sprawdź:** pokaż stronę komuś przez 5 sekund i zapytaj: „Do czego to służy?”. Odpowiedź zgadza się z Twoim opisem?
 
+### ➕ Opcja płatna dla chętnych — własne obrazy i głos lektora (Higgsfield)
+
+**To nie jest potrzebne do zaliczenia i nie wpływa na punkty.** Strona powitalna i rolka działają bez tego — ozdoby są wtedy rysowane kodem. Ta opcja jest dla osób, które chcą zainwestować w wygląd: własne obrazy na stronie i głos lektora w rolce. Wideo dziś nie generujemy.
+
+Higgsfield (higgsfield.ai) to płatny serwis do generowania obrazów i głosu. **Każda generacja zużywa kredyty — sprawdź koszt w serwisie, zanim klikniesz.**
+
+**Krok 1 — poproś asystenta o gotowe opisy.** Wklej:
+
+```text
+Przeczytaj PRODUKT.md i moją stronę powitalną. Niczego nie generuj i nie zmieniaj kodu.
+Wypisz tylko teksty do skopiowania:
+1. Cztery opisy obrazów do generatora, po angielsku: jeden szeroki na górę strony (16:9)
+   i trzy kwadratowe do sekcji z funkcjami agenta. Jeden spójny styl i kolory ze strony.
+   Bez napisów na obrazach, bez logotypów i bez prawdziwych osób.
+2. Tekst lektora do rolki po polsku: 30–35 słów, czyli około 15 sekund spokojnego czytania,
+   w tej samej kolejności co plansze rolki. Bez obietnic, których produkt nie spełnia.
+```
+
+**Krok 2 — wygeneruj i pobierz pliki.** W Higgsfield wygeneruj cztery obrazy z opisów i jedno nagranie lektora z tekstu (wybierz polski głos). Pobierz pliki i nazwij je: `hero`, `funkcja-1`, `funkcja-2`, `funkcja-3`, `lektor`. W folderze projektu utwórz folder `public/media` i wrzuć je tam.
+
+Masz Higgsfield podłączony do asystenta? Możesz poprosić go, żeby wygenerował pliki sam i zapisał je w `public/media` — najpierw każ mu podać koszt.
+
+**Krok 3 — wstaw pliki do produktu.** Wklej:
+
+```text
+W folderze public/media są moje pliki: hero, funkcja-1, funkcja-2, funkcja-3 i lektor.
+Jeśli któregoś nie ma, pomiń go.
+- Wstaw obrazy na stronę powitalną: hero na górze, trzy pozostałe w sekcji z funkcjami.
+  Sposób wstawiania obrazów sprawdź w node_modules/next/dist/docs/. Każdy obraz ma opis
+  dla czytników ekranu, nie spowalnia strony i dobrze wygląda na telefonie.
+  Dodaj im spokojny ruch pasujący do reszty strony.
+- Na stronie /rolka dodaj nagranie lektora. Dźwięk rusza po kliknięciu przycisku
+  „Odtwórz z dźwiękiem”, bo przeglądarki blokują dźwięk bez kliknięcia. Dopasuj czas
+  plansz do długości nagrania.
+- Pliki z public/media muszą otwierać się bez logowania — sprawdź zasady przekierowań
+  i dopuść tylko ten folder. Pozostałe strony nadal wymagają logowania.
+- Uruchom build i napisz, jak to sprawdzić.
+```
+
+**Sprawdź:** w oknie prywatnym strona powitalna pokazuje Twoje obrazy, a `/rolka` po kliknięciu gra z głosem. Rolkę z dźwiękiem najłatwiej nagrać telefonem (nagrywanie ekranu) albo w Windows 11 (`Win + Shift + R`, z włączonym dźwiękiem systemu).
+
+Dwie zasady: nie generuj głosu ani wizerunku prawdziwych osób bez ich zgody i nie wstawiaj cudzych logotypów.
+
 ---
 
 ## Warsztat 2 — Dashboard użycia z Recharts (25 min)
