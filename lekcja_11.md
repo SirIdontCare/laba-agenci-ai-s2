@@ -150,9 +150,12 @@ ETAP 3 — BUDOWA
   gdzie czeka jeden gotowy przykład do kliknięcia — moje przykładowe pytanie.
 - Strona powitalna nie wywołuje modelu i nie czyta danych z bazy.
 - Wygląd zgodny z charakterem opisanym w PRODUKT.md i spójny z resztą aplikacji: zacznij
-  od kolorów i czcionek z app/globals.css, a nowe kolory zapisz jako zmienne CSS w jednym miejscu. Duży, czytelny nagłówek, dużo wolnego miejsca,
-  wyraźny przycisk. Sekcje pojawiają się delikatnie, samym CSS-em; u osób, które mają
-  w systemie ograniczone animacje, ruchu nie ma.
+  od kolorów i czcionek z app/globals.css, a nowe kolory zapisz jako zmienne CSS w jednym miejscu.
+- Poziom: strona ma wyglądać jak strona dopracowanego produktu, a nie jak szablon.
+  Bardzo duży, odważny nagłówek, jeden wyrazisty kolor akcentu, tło z głębią (gradient,
+  siatka albo kształty SVG w powolnym ruchu), wyraźny rytm sekcji i dużo wolnego miejsca.
+  Każda sekcja ma inny układ — nie powtarzaj trzech takich samych kafelków pod rząd.
+  U osób, które mają w systemie ograniczone animacje, ruchu nie ma.
 - Bez nowych bibliotek i bez obrazków z internetu. Ozdoby rysuj CSS-em albo prostym SVG.
 - Ruch ma być mocną stroną tej strony i ma prowadzić wzrok:
   · na górze jedna główna animacja: krótka rozmowa z agentem, która „pisze się” na oczach
@@ -173,6 +176,9 @@ ETAP 4 — SPRAWDŹ SWOJĄ PRACĘ
   obejrzyj stronę w szerokości telefonu i komputera.
 - Przeczytaj całą stronę jak osoba, która widzi ją pierwszy raz. Skróć wszystko, co da się
   skrócić, usuń powtórzenia i każde zdanie, które niczego nie mówi. Popraw po sobie.
+- Dwie rundy poprawek wyglądu. W każdej oceń stronę jak wymagający projektant, w skali 1–10,
+  osobno za: pierwsze wrażenie, czytelność, ruch i wygląd na telefonie. Wypisz trzy
+  najsłabsze miejsca i je popraw. Nie kończ na pierwszej wersji, która po prostu działa.
 - Sprawdź, czy każde zdanie o możliwościach agenta jest prawdziwe względem kodu.
 
 NA KONIEC napisz: jakie sekcje zbudowałeś, jakie decyzje podjąłeś sam, czego nie udało się
