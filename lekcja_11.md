@@ -37,9 +37,29 @@ Zasady:
 - Znasz publiczny adres swojej aplikacji na Vercel (kończy się na `.vercel.app`). Będzie potrzebny w warsztacie 3.
 - W `.env.local` masz zmienną `ADMIN_EMAILS` ze swoim adresem e-mail (z lekcji 10). Dzisiejszy panel korzysta z tej samej zasady.
 
+### Opisz swój produkt — szablon na całe zajęcia
+
+Dziś asystent trzy razy pracuje sam przez kilkanaście minut. Żeby budował **Twój** produkt, a nie ogólny przykład, potrzebuje jednego opisu. Wypełniasz go raz — najlepiej jeszcze przed startem zajęć — i wklejasz w kroku 0. Wszystkie trzy duże prompty z niego korzystają, więc potem już niczego nie uzupełniasz.
+
+Pisz zwykłym językiem, po jednym zdaniu w każdym polu. Przykład wypełnionego opisu:
+
+```text
+Nazwa agenta: Plan Tygodnia
+Dla kogo jest: dla osób, które pracują na etacie i uczą się wieczorami
+Z jakim problemem ta osoba przychodzi: ma za dużo zadań i nie wie, od czego zacząć
+Co dostaje po użyciu agenta: plan tygodnia z trzema najważniejszymi zadaniami na każdy dzień
+Trzy rzeczy, które agent robi najlepiej:
+1. układa plan z listy zadań wklejonej jednym ciągiem
+2. pamięta moje stałe terminy i godziny pracy
+3. co rano przysyła krótkie podsumowanie dnia
+Przykładowe pytanie do agenta: Mam 12 zadań i 3 wolne wieczory. Ułóż mi plan na ten tydzień.
+Charakter i wygląd: spokojny, rzeczowy, dużo wolnego miejsca, kolor granatowy z żółtym akcentem
+Czego ma nie być: żargonu, wykrzykników, obietnic bez pokrycia
+```
+
 ### Krok 0 — jeden prompt na początek
 
-Otwórz asystenta w folderze aplikacji i wklej to **raz**. Kolejne prompty wklejaj w tej samej rozmowie.
+Otwórz asystenta w folderze aplikacji i wklej to **raz**. Najpierw zamień w prompcie pola w nawiasach na opis swojego produktu. Kolejne prompty wklejaj w tej samej rozmowie.
 
 ```text
 Dziś zamieniamy tę aplikację w produkt: strona powitalna, panel z wykresami, wygląd.
@@ -54,11 +74,27 @@ Zanim cokolwiek zmienisz:
 5. Rozmawiaj ze mną po polsku, prostym językiem. Po każdej zmianie uruchom build,
    napraw błędy i napisz w 3 punktach, co zrobiłeś i jak to sprawdzić w przeglądarce.
 
-Na razie niczego nie zmieniaj. Napisz tylko: co dziś widzi niezalogowana osoba pod adresem /,
-które strony wymagają logowania i w jakich tabelach są użytkownicy, rozmowy i zużycie tokenów.
+Na razie nie zmieniaj kodu. Zrób tylko dwie rzeczy:
+A. Zapisz poniższy opis mojego produktu bez zmian w pliku PRODUKT.md w głównym folderze
+   projektu. Każde kolejne zadanie zaczynaj od przeczytania tego pliku.
+B. Napisz: co dziś widzi niezalogowana osoba pod adresem /, które strony wymagają logowania
+   i w jakich tabelach są użytkownicy, rozmowy i zużycie tokenów.
+
+OPIS MOJEGO PRODUKTU
+Nazwa agenta: [nazwa]
+Dla kogo jest: [jedna grupa ludzi]
+Z jakim problemem ta osoba przychodzi: [problem]
+Co dostaje po użyciu agenta: [rezultat]
+Trzy rzeczy, które agent robi najlepiej:
+1. [pierwsza]
+2. [druga]
+3. [trzecia]
+Przykładowe pytanie do agenta: [pytanie]
+Charakter i wygląd: [na przykład: spokojny i rzeczowy; ulubione kolory]
+Czego ma nie być: [na przykład: żargonu, wykrzykników]
 ```
 
-**Od razu potem:** przejdź do warsztatu 1, uzupełnij pola w prompcie 🟢 Minimum i wklej go. Asystent będzie budował stronę w tle przez kilkanaście minut, gdy prowadzący omawia temat. Do warsztatu 1 wrócisz z prawie gotową stroną.
+**Od razu potem:** przejdź do warsztatu 1 i wklej prompt 🟢 Minimum — bez żadnych zmian. Asystent będzie budował stronę w tle przez kilkanaście minut, gdy prowadzący omawia temat. Do warsztatu 1 wrócisz z prawie gotową stroną.
 
 ---
 
@@ -72,7 +108,7 @@ które strony wymagają logowania i w jakich tabelach są użytkownicy, rozmowy 
 
 Ten prompt jest większy niż zwykle. Asystent pracuje nad nim sam przez kilkanaście minut: poznaje aplikację, pisze teksty, buduje stronę sekcja po sekcji, a na końcu sam ją sprawdza i poprawia. W tym czasie niczego nie klikasz — słuchasz omówienia.
 
-Zanim wkleisz prompt, uzupełnij pięć pól w nawiasach. Pisz zwykłym językiem, po jednym zdaniu.
+Niczego w nim nie uzupełniasz — asystent bierze wszystko z pliku `PRODUKT.md`, który powstał w kroku 0.
 
 ```text
 Zbuduj kompletną stronę powitalną mojego produktu. Pracuj samodzielnie od początku do końca
@@ -80,11 +116,11 @@ i nie zadawaj mi pytań. Gdy czegoś nie wiesz, wybierz najprostsze rozsądne ro
 i zapisz je w podsumowaniu.
 
 O PRODUKCIE
-- Nazwa agenta: [nazwa]
-- Dla kogo jest: [kto]
-- Z jakim problemem ta osoba przychodzi: [problem]
-- Co dostaje po użyciu agenta: [rezultat]
-- Przykładowe pytanie do agenta: [pytanie]
+Przeczytaj plik PRODUKT.md. Jest tam nazwa agenta, odbiorca, jego problem, rezultat, trzy
+najważniejsze funkcje, przykładowe pytanie, charakter strony i lista rzeczy, których ma
+nie być. Trzymaj się tego opisu w każdym zdaniu i w wyglądzie. Jeśli pliku nie ma albo
+zostały w nim puste pola, zatrzymaj się i poproś mnie o uzupełnienie — to jedyny wyjątek
+od zasady „bez pytań”.
 
 ETAP 1 — POZNAJ APLIKACJĘ (nic jeszcze nie zmieniaj)
 Przeczytaj kod i ustal: które funkcje naprawdę działają (narzędzia, misje, baza wiedzy,
@@ -96,7 +132,8 @@ Napisz teksty po polsku, prostym językiem, bez żargonu. Nagłówek mówi o rez
 dla odbiorcy, nie o technologii. Sekcje w tej kolejności:
 1. Góra strony: nagłówek, jedno zdanie wyjaśnienia, przycisk „Zacznij za darmo”.
 2. Problem i rezultat: dwa–trzy zdania „dziś jest tak” i „z agentem jest tak”.
-3. Trzy rzeczy, które agent potrafi — każda z krótkim tytułem i jednym zdaniem.
+3. Trzy rzeczy, które agent potrafi — weź je z PRODUKT.md, ale tylko te, które naprawdę
+   działają w kodzie. Każda z krótkim tytułem i jednym zdaniem.
 4. Jak to działa w trzech krokach: załóż konto, kliknij przykład, zadaj własne pytanie.
 5. Dla kogo to jest — trzy krótkie przykłady sytuacji.
 6. Pytania i odpowiedzi: trzy–cztery pytania, które zada nowa osoba (na przykład: co dzieje
@@ -112,8 +149,8 @@ ETAP 3 — BUDOWA
 - Przyciski prowadzą do rejestracji i logowania. Po zalogowaniu użytkownik trafia do czatu,
   gdzie czeka jeden gotowy przykład do kliknięcia — moje przykładowe pytanie.
 - Strona powitalna nie wywołuje modelu i nie czyta danych z bazy.
-- Wygląd spójny z resztą aplikacji: użyj kolorów i czcionek z app/globals.css, a nowe kolory
-  zapisz jako zmienne CSS w jednym miejscu. Duży, czytelny nagłówek, dużo wolnego miejsca,
+- Wygląd zgodny z charakterem opisanym w PRODUKT.md i spójny z resztą aplikacji: zacznij
+  od kolorów i czcionek z app/globals.css, a nowe kolory zapisz jako zmienne CSS w jednym miejscu. Duży, czytelny nagłówek, dużo wolnego miejsca,
   wyraźny przycisk. Sekcje pojawiają się delikatnie, samym CSS-em; u osób, które mają
   w systemie ograniczone animacje, ruchu nie ma.
 - Bez nowych bibliotek i bez obrazków z internetu. Ozdoby rysuj CSS-em albo prostym SVG.
@@ -198,7 +235,7 @@ w nagłówku. Wybiorę jedną, a potem dopasuj do niej resztę strony.
 
 ### 🟢 Minimum — cały panel administratora jednym promptem
 
-To znów duży prompt: asystent pracuje sam przez kilkanaście minut. Niczego nie uzupełniasz — wklej i słuchaj omówienia.
+To znów duży prompt: asystent pracuje sam przez kilkanaście minut. Niczego nie uzupełniasz — nazwę i charakter produktu asystent bierze z `PRODUKT.md`. Wklej i słuchaj omówienia.
 
 ```text
 Zbuduj panel administratora mojego produktu. Pracuj samodzielnie od początku do końca
@@ -243,7 +280,8 @@ ETAP 4 — JEDEN PANEL
   na serwerze — na każdej stronie i w każdej akcji panelu. Konto spoza listy widzi
   „Brak dostępu”, a serwer nie czyta dla niego żadnych danych.
 - Istniejącej strony /dashboard nie ruszaj — to strona zwykłego użytkownika.
-- Wygląd spójny z resztą aplikacji. Na telefonie tabela przewija się w poziomie.
+- Nazwa produktu i charakter wyglądu z pliku PRODUKT.md, spójnie ze stroną powitalną.
+  Na telefonie tabela przewija się w poziomie.
 - Nie osłabiaj logowania, RLS ani limitów. Jeśli bez zmiany w Supabase się nie obejdzie,
   dokończ całą resztę, a gotowy SQL podaj mi na końcu i dopisz go do baza.sql.
 
@@ -319,7 +357,8 @@ To trzeci duży prompt dzisiejszych zajęć. Asystent dodaje cztery elementy, a 
 ```text
 Wykończ mój produkt przed pokazaniem go ludziom. Pracuj samodzielnie od początku do końca
 i nie zadawaj mi pytań. Gdy czegoś nie wiesz, wybierz najprostsze rozsądne rozwiązanie
-i zapisz je w podsumowaniu.
+i zapisz je w podsumowaniu. Zacznij od przeczytania PRODUKT.md — nazwa, hasło, kolory
+i charakter wszystkiego, co dziś dodasz, mają z niego wynikać.
 
 ETAP 1 — CZTERY ELEMENTY WYKOŃCZENIA
 Zanim zaczniesz, przeczytaj w node_modules/next/dist/docs/ opisy plików specjalnych
@@ -456,6 +495,8 @@ Napisz mi potem dwie rzeczy: co było niejasne i czego Ci zabrakło. Dzięki!
 | Stara ikona w karcie | Odśwież z Ctrl+F5 albo otwórz stronę w oknie prywatnym. |
 | Vercel pokazuje błąd konfiguracji domeny | Porównaj rekord u dostawcy domeny z wartością w Settings → Domains. Usuń stare rekordy A/CNAME dla tej samej nazwy. Zmiany DNS potrafią trwać dłużej niż zajęcia — wtedy zostajesz przy adresie `.vercel.app`. |
 | Po zmianie domeny logowanie wraca na stary adres | Uzupełnij nowy adres w Supabase → Authentication → URL Configuration. |
+| Asystent pisze, że nie ma pliku `PRODUKT.md` albo są w nim puste pola | Wklej mu wypełniony opis produktu (szablon jest przed krokiem 0) i dopisz: „Zapisz to w PRODUKT.md i kontynuuj”. |
+| Strona wyszła ogólna, nie o moim produkcie | Popraw opis w `PRODUKT.md` — konkretny odbiorca i konkretny rezultat — i napisz: „Przeczytaj PRODUKT.md jeszcze raz i popraw teksty strony powitalnej”. |
 | Asystent zatrzymał się w połowie dużego promptu i o coś pyta | Odpisz: „Zdecyduj sam i dokończ”. Jeśli prosi o zgodę na uruchomienie polecenia — zgódź się. |
 | Asystent pracuje dłużej niż 20 minut | To się zdarza przy wolniejszym modelu. Nie przerywaj, jeśli widać, że zmienia pliki. Jeśli stoi w miejscu — napisz: „Zakończ na tym, co masz, uruchom build i podsumuj”. |
 | Po zablokowaniu konto testowe nadal rozmawia z agentem | Zapytaj asystenta: „Po jakim czasie działa blokada konta i jak sprawić, żeby działała od razu?”. |
