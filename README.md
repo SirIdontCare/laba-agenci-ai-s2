@@ -2,11 +2,17 @@
 
 **LABA AI Agents · edycja 2 · Paweł Paruzel**
 
+## Lekcja 11 — agent staje się produktem
+
+[Otwórz warsztaty i pracę domową](lekcja_11.md)
+
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_11](starter_lekcja_11). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+
 ## Lekcja 10 — zabezpiecz swojego agenta
 
 [Otwórz warsztaty i pracę domową](lekcja_10.md)
 
-Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_10](starter_lekcja_10). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_10](starter_lekcja_10).
 
 ## Lekcja 9 — agent pracuje, gdy śpisz
 
