@@ -551,3 +551,12 @@ Napisz mi potem dwie rzeczy: co było niejasne i czego Ci zabrakło. Dzięki!
 | Po zablokowaniu konto testowe nadal rozmawia z agentem | Zapytaj asystenta: „Po jakim czasie działa blokada konta i jak sprawić, żeby działała od razu?”. |
 | Po przeglądzie projektanta coś przestało działać | Napisz: „Ta funkcja działała przed Twoimi zmianami wyglądu: [która]. Znajdź, co zepsułeś, i napraw bez cofania reszty”. |
 | Po zmianach nic nie działa | Napisz do asystenta: „Cofnij ostatnią zmianę i wróć do działającej wersji”. W ostateczności weź `starter_lekcja_11`. |
+
+## Co dalej — płatności i ścieżka zaawansowana
+
+Twój agent ma już stronę powitalną, panel i własny adres. Następny krok produktu to płatności: subskrypcja, potwierdzenie wpłaty i limity zależne od planu. Tego nie robimy na zajęciach — jest w ścieżce zaawansowanej, w osobnym module:
+
+- [Ścieżka zaawansowana — zaprojektuj i zbuduj własnego agenta](https://github.com/SirIdontCare/grupa-zaawansowana-s2)
+- [Moduł o płatnościach — Stripe](https://github.com/SirIdontCare/grupa-zaawansowana-s2/blob/main/T5_PLATNOSCI_STRIPE.md)
+
+Ścieżka jest nieobowiązkowa i przeznaczona dla osób, które programują. Moduł o płatnościach robi się w środowisku testowym Stripe, bez prawdziwych pieniędzy, i wymaga własnego klucza do modeli.
