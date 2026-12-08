@@ -196,27 +196,76 @@ w nagłówku. Wybiorę jedną, a potem dopasuj do niej resztę strony.
 
 „Sprawdzone źródła” znaczy: pod każdą liczbą jest napisane, skąd pochodzi, a Ty porównałeś przynajmniej jedną z nich z tym, co widać w Supabase.
 
-### 🟢 Minimum — cztery liczby i wykresy
+### 🟢 Minimum — cały panel administratora jednym promptem
+
+To znów duży prompt: asystent pracuje sam przez kilkanaście minut. Niczego nie uzupełniasz — wklej i słuchaj omówienia.
 
 ```text
-Dodaj stronę /admin/dashboard z czterema metrykami z ostatnich 7 dni:
-użytkownicy, rozmowy, tokeny i koszty.
+Zbuduj panel administratora mojego produktu. Pracuj samodzielnie od początku do końca
+i nie zadawaj mi pytań. Gdy czegoś nie wiesz, wybierz najprostsze bezpieczne rozwiązanie
+i zapisz je w podsumowaniu.
 
-- Dostęp jak do /admin/security: tylko zalogowany użytkownik z listy ADMIN_EMAILS,
-  sprawdzany na serwerze.
+ETAP 1 — POZNAJ DANE (nic jeszcze nie zmieniaj)
+Przeczytaj baza.sql, lib/usage.ts, lib/admin.ts, lib/security-events.ts i stronę
+/admin/security. Ustal, skąd wziąć listę kont, rozmowy, zużycie tokenów i zablokowane próby.
+Funkcje administracyjne Supabase (lista kont, blokada konta) sprawdź w plikach typów
+w node_modules/@supabase — nie pisz ich z pamięci.
+
+ETAP 2 — /admin/dashboard: CZTERY LICZBY I WYKRESY
+- Cztery metryki z ostatnich 7 dni: użytkownicy, rozmowy, tokeny i koszty.
 - U góry cztery kafelki z liczbami. Niżej wykresy dzień po dniu, narysowane biblioteką
   Recharts. Zainstaluj ją i najpierw sprawdź, czy jej wersja współpracuje z wersją React
   z package.json. Wykresy działają w przeglądarce — umieść je w komponencie klienckim.
-- Dane licz na serwerze z istniejących tabel: użytkownicy, rozmowy, api_usage.
-  Klucz serwisowy Supabase nie może trafić do przeglądarki.
+- Dane licz na serwerze z istniejących tabel. Klucz serwisowy Supabase nie może trafić
+  do przeglądarki.
 - Koszty: sprawdź, czy zapisujemy koszt wywołań. Jeśli nie — policz szacunek z tokenów
   i ceny modelu wpisanej w jednym pliku, i podpisz go słowem „szacunek”.
   Gdy kosztu nie da się policzyć, pokaż „brak danych”, a nie zero.
-- Pod każdym kafelkiem małym tekstem napisz, z której tabeli pochodzi liczba i jaki okres obejmuje.
-- Dzień bez danych pokaż na wykresie jako zero, nie pomijaj go.
+- Pod każdym kafelkiem małym tekstem napisz, z której tabeli pochodzi liczba i jaki okres
+  obejmuje. Dzień bez danych pokaż na wykresie jako zero, nie pomijaj go.
+
+ETAP 3 — /admin/users: ZARZĄDZANIE UŻYTKOWNIKAMI
+- Tabela kont: e-mail, data założenia, ostatnie logowanie, liczba rozmów, tokeny z 7 dni
+  i z dziś, liczba zablokowanych prób, stan konta (aktywne albo zablokowane).
+- Sortowanie po zużyciu i wyszukiwanie po adresie e-mail.
+- Przy każdym koncie przycisk „Zablokuj” albo „Odblokuj”, z pytaniem o potwierdzenie.
+  Użyj blokady wbudowanej w Supabase Auth, wykonywanej wyłącznie na serwerze.
+  Jeśli da się prosto sprawić, żeby blokada działała od razu (na przykład sprawdzenie
+  w miejscu, gdzie liczymy limity), zrób to. Jeśli nie — napisz mi, po jakim czasie zadziała.
+- Administrator nie może zablokować siebie ani innego adresu z ADMIN_EMAILS.
+- Każdą blokadę i każde odblokowanie zapisz w security_events: kto, kogo i kiedy.
+- Nie dodawaj usuwania kont ani podglądu cudzych rozmów.
+
+ETAP 4 — JEDEN PANEL
+- Wspólne menu dla /admin/dashboard, /admin/users i /admin/security. Link „Panel”
+  w aplikacji widzi tylko administrator.
+- Dostęp jak do /admin/security: tylko zalogowana osoba z listy ADMIN_EMAILS, sprawdzana
+  na serwerze — na każdej stronie i w każdej akcji panelu. Konto spoza listy widzi
+  „Brak dostępu”, a serwer nie czyta dla niego żadnych danych.
+- Istniejącej strony /dashboard nie ruszaj — to strona zwykłego użytkownika.
+- Wygląd spójny z resztą aplikacji. Na telefonie tabela przewija się w poziomie.
+- Nie osłabiaj logowania, RLS ani limitów. Jeśli bez zmiany w Supabase się nie obejdzie,
+  dokończ całą resztę, a gotowy SQL podaj mi na końcu i dopisz go do baza.sql.
+
+ETAP 5 — SPRAWDŹ SWOJĄ PRACĘ
+- Uruchom build i napraw błędy.
+- Sprawdź bez logowania: każdy adres /admin/... przenosi na logowanie.
+- Przejrzyj swój kod jak ktoś, kto szuka dziur: czy każda akcja panelu sprawdza na serwerze
+  listę ADMIN_EMAILS? Czy identyfikator konta przysłany z przeglądarki jest sprawdzany?
+  Popraw, co znajdziesz.
+
+NA KONIEC napisz: co zbudowałeś, jakie decyzje podjąłeś sam, jak ręcznie sprawdzić
+w Supabase każdą z czterech liczb i czego nie udało się sprawdzić.
 ```
 
-**Sprawdź:** otwórz http://localhost:3000/admin/dashboard na koncie administratora. Widzisz cztery liczby i wykresy? Teraz porównaj jedną z nich: w Supabase → Table Editor otwórz tabelę rozmów i policz wiersze z ostatnich 7 dni. Liczba się zgadza? **Minimum zrobione.**
+**Sprawdź:**
+
+1. Otwórz http://localhost:3000/admin/dashboard na koncie administratora. Widzisz cztery liczby i wykresy?
+2. Porównaj jedną liczbę: w Supabase → Table Editor otwórz tabelę `conversations` i policz wiersze z ostatnich 7 dni. Zgadza się?
+3. Otwórz `/admin/users`. Zablokuj swoje drugie konto testowe (konto B z lekcji 10). W oknie prywatnym zaloguj się jako B i napisz do agenta — dostajesz odmowę? Odblokuj konto.
+4. Na koncie B wejdź na `/admin/users` — widzisz „Brak dostępu”.
+
+Cztery razy „tak”? **Minimum zrobione.**
 
 ### 🔵 Standard — zakres dat, braki i dostęp
 
@@ -265,23 +314,51 @@ Cztery elementy:
 
 Najpierw ustaw adres: w `.env.local` dopisz linię `NEXT_PUBLIC_SITE_URL=` i po znaku równości wklej publiczny adres aplikacji (z `https://` na początku). Tę samą zmienną dodaj w panelu Vercel: projekt → Settings → Environment Variables.
 
-```text
-Dodaj cztery elementy wykończenia. Zanim zaczniesz, przeczytaj w node_modules/next/dist/docs/
-opisy plików specjalnych w folderze app: favicon/icon, opengraph-image, manifest
-oraz opis metadataBase.
+To trzeci duży prompt dzisiejszych zajęć. Asystent dodaje cztery elementy, a potem przegląda całą aplikację okiem doświadczonego projektanta i poprawia to, co wygląda niedbale.
 
+```text
+Wykończ mój produkt przed pokazaniem go ludziom. Pracuj samodzielnie od początku do końca
+i nie zadawaj mi pytań. Gdy czegoś nie wiesz, wybierz najprostsze rozsądne rozwiązanie
+i zapisz je w podsumowaniu.
+
+ETAP 1 — CZTERY ELEMENTY WYKOŃCZENIA
+Zanim zaczniesz, przeczytaj w node_modules/next/dist/docs/ opisy plików specjalnych
+w folderze app: favicon/icon, opengraph-image, manifest oraz opis metadataBase.
 1. Favicon: prosta ikona pasująca do mojego agenta — plik icon w folderze app
    (obraz albo wygenerowany kodem). Jeśli w app jest domyślny favicon.ico, zastąp go.
-2. Podgląd linku: plik opengraph-image w folderze app, obraz 1200×630 z nazwą agenta
-   i jednym zdaniem opisu. Ustaw też tytuł i opis strony. Adres bazowy (metadataBase)
-   weź ze zmiennej NEXT_PUBLIC_SITE_URL, żeby adres obrazka był pełny.
+2. Podgląd linku: plik opengraph-image w folderze app, obraz 1200×630 w stylu strony
+   powitalnej, z nazwą agenta i jej głównym hasłem. Ustaw też tytuł i opis strony.
+   Adres bazowy (metadataBase) weź ze zmiennej NEXT_PUBLIC_SITE_URL, żeby adres obrazka
+   był pełny.
 3. Manifest: plik manifest w folderze app z nazwą, krótką nazwą, adresem startowym,
    kolorami i ikoną. To tylko opis aplikacji — nie dodawaj trybu offline.
 4. Przełącznik motywu jasny/ciemny, widoczny na każdej stronie. Wybór ma zostać
    po odświeżeniu, a strona nie może mignąć złym motywem przy ładowaniu.
-   Sprawdź czytelność czatu, strony powitalnej i paneli /admin w obu motywach.
 
-Na końcu wypisz adresy, pod którymi sprawdzę ikonę, obraz podglądu i manifest.
+ETAP 2 — PRZEGLĄD DOŚWIADCZONEGO PROJEKTANTA
+Spójrz na ten produkt jak doświadczony projektant interfejsów dzień przed premierą.
+- Przejdź po kolei wszystkie strony: strona powitalna, logowanie, czat, misje, poranny
+  briefing, baza wiedzy, strona użytkownika i panel /admin. Dla każdej wypisz, co wygląda
+  niedbale albo myli użytkownika: nierówne odstępy, różne rozmiary nagłówków, różne
+  przyciski do tej samej rzeczy, puste miejsca bez wyjaśnienia, techniczne komunikaty
+  błędów, brak informacji, że coś się ładuje, słaby kontrast, elementy wychodzące poza
+  ekran telefonu.
+- Wybierz 10 najważniejszych poprawek i je wykonaj. Zacznij od wspólnych zasad zapisanych
+  jako zmienne w app/globals.css: jedna skala odstępów, jedna skala rozmiarów tekstu,
+  jeden wygląd przycisków i pól. Potem zastosuj je na wszystkich stronach.
+- Każda strona ma mieć: wyraźny tytuł, podpowiedź, co zrobić, gdy nie ma jeszcze danych,
+  informację o ładowaniu i komunikat błędu po polsku, zwykłym językiem.
+- Wszystko ma być czytelne w obu motywach i na telefonie o szerokości 360 px.
+- Zmieniasz tylko wygląd i teksty interfejsu. Nie ruszaj działania: logowania, limitów,
+  filtrów, bazy, instrukcji agenta ani adresów stron.
+
+ETAP 3 — SPRAWDŹ SWOJĄ PRACĘ
+- Uruchom build i napraw błędy.
+- Sprawdź bez logowania, że strony aplikacji i /admin nadal przenoszą na logowanie.
+- Jeśli masz dostęp do przeglądarki, obejrzyj każdą stronę w obu motywach.
+
+NA KONIEC napisz: listę 10 poprawek w formie „było → jest”, adresy, pod którymi sprawdzę
+ikonę, obraz podglądu i manifest, oraz czego nie udało się sprawdzić.
 ```
 
 Gdy build przechodzi, **opublikuj zmiany na Vercel** tak jak w poprzednich lekcjach.
@@ -293,8 +370,9 @@ Gdy build przechodzi, **opublikuj zmiany na Vercel** tak jak w poprzednich lekcj
 3. **Podgląd linku:** wklej adres w wiadomości do samego siebie (Messenger, WhatsApp, Slack, Teams). Pojawia się obrazek i tytuł.
 4. **Manifest:** otwórz adres manifestu podany przez asystenta — widzisz nazwę swojej aplikacji.
 5. **Motyw:** kliknij przełącznik, odśwież stronę — motyw zostaje.
+6. **Telefon:** otwórz adres w telefonie i dodaj aplikację do ekranu głównego (menu przeglądarki → „Dodaj do ekranu głównego”). Na ekranie pojawia się Twoja ikona i nazwa agenta.
 
-Pięć razy „tak”? **Minimum zrobione.**
+Sześć razy „tak”? **Minimum zrobione.** Przejrzyj też listę „było → jest” od asystenta i kliknij po aplikacji: czat, misje i logowanie działają jak wcześniej?
 
 ### 🔵 Standard — własna domena (jeśli ją masz)
 
@@ -332,7 +410,7 @@ Dopasuj wykończenie do charakteru mojego agenta: [opisz styl: kolory, nastrój,
 Pokaż mi plan w 3 krokach, zanim zaczniesz.
 ```
 
-**Sprawdź:** dodaj aplikację do ekranu głównego telefonu (menu przeglądarki → „Dodaj do ekranu głównego”). Ikona i nazwa są Twoje.
+**Sprawdź:** wyślij link komuś, kto nie zna Twojego projektu. Po samym podglądzie linku umie powiedzieć, do czego służy aplikacja?
 
 ---
 
@@ -378,4 +456,8 @@ Napisz mi potem dwie rzeczy: co było niejasne i czego Ci zabrakło. Dzięki!
 | Stara ikona w karcie | Odśwież z Ctrl+F5 albo otwórz stronę w oknie prywatnym. |
 | Vercel pokazuje błąd konfiguracji domeny | Porównaj rekord u dostawcy domeny z wartością w Settings → Domains. Usuń stare rekordy A/CNAME dla tej samej nazwy. Zmiany DNS potrafią trwać dłużej niż zajęcia — wtedy zostajesz przy adresie `.vercel.app`. |
 | Po zmianie domeny logowanie wraca na stary adres | Uzupełnij nowy adres w Supabase → Authentication → URL Configuration. |
+| Asystent zatrzymał się w połowie dużego promptu i o coś pyta | Odpisz: „Zdecyduj sam i dokończ”. Jeśli prosi o zgodę na uruchomienie polecenia — zgódź się. |
+| Asystent pracuje dłużej niż 20 minut | To się zdarza przy wolniejszym modelu. Nie przerywaj, jeśli widać, że zmienia pliki. Jeśli stoi w miejscu — napisz: „Zakończ na tym, co masz, uruchom build i podsumuj”. |
+| Po zablokowaniu konto testowe nadal rozmawia z agentem | Zapytaj asystenta: „Po jakim czasie działa blokada konta i jak sprawić, żeby działała od razu?”. |
+| Po przeglądzie projektanta coś przestało działać | Napisz: „Ta funkcja działała przed Twoimi zmianami wyglądu: [która]. Znajdź, co zepsułeś, i napraw bez cofania reszty”. |
 | Po zmianach nic nie działa | Napisz do asystenta: „Cofnij ostatnią zmianę i wróć do działającej wersji”. W ostateczności weź `starter_lekcja_11`. |
