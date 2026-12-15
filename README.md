@@ -2,11 +2,17 @@
 
 **LABA AI Agents · edycja 2 · Paweł Paruzel**
 
+## Lekcja 12 — finał: prezentacje i feedback
+
+[Otwórz warsztaty, szablon prezentacji i kartę feedbacku](lekcja_12.md)
+
+Na tych zajęciach pracujesz na swojej aplikacji, dlatego nie ma nowego projektu do pobrania.
+
 ## Lekcja 11 — agent staje się produktem
 
 [Otwórz warsztaty i pracę domową](lekcja_11.md)
 
-Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_11](starter_lekcja_11). Przed każdymi zajęciami pojawi się tu aktualny projekt, od którego można zacząć.
+Twój projekt z poprzednich zajęć nie działa? Weź gotowy projekt do kontynuacji: [starter_lekcja_11](starter_lekcja_11).
 
 ## Lekcja 10 — zabezpiecz swojego agenta
 
